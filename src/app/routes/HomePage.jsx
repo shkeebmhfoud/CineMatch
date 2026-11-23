@@ -1,4 +1,6 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+
+import getTrendingMovies from "../../features/movies/api/trending_movies";
 
 export default function HomePage() {
   // State for interactive features
@@ -35,6 +37,10 @@ export default function HomePage() {
   const toggleMute = () => {
     setIsMuted(!isMuted);
   };
+
+  useEffect(() => {
+    getTrendingMovies(1, "en", "week").then((data) => console.log(data));
+  }, []);
 
   return (
     <>

@@ -3,6 +3,7 @@ import React from "react";
 import NavBar from "../NavBar";
 import Footer from "../Footer";
 import { Outlet } from "react-router";
+import { Toaster } from "react-hot-toast";
 
 const AppLayout = () => {
   return (
@@ -11,6 +12,7 @@ const AppLayout = () => {
 
       <main className="w-screen overflow-hidden pt-20 bg-surface min-h-[calc(100vh-20rem)]">
         <Outlet />
+        <Toaster />
       </main>
 
       <Footer />
