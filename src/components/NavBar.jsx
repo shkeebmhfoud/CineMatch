@@ -5,43 +5,35 @@ import { routes } from "../config/routes";
 import { NavLink, useLocation } from "react-router";
 
 import {
-  IoIosSearch,
   IoIosNotificationsOutline,
   IoMdBookmark,
   IoMdReorder,
 } from "react-icons/io";
 
-const NavBar = () => {
+const NavBar = ({ closeSidebar }) => {
   const location = useLocation();
 
-  const [show, setShow] = useState(false);
-
   const isActive = (path) => path === location.pathname;
-
-  const toggleShow = () => {
-     setShow(prev => !prev);
-  }
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
       <div className="h-20 w-full px-margin flex items-center justify-between gap-space-lg">
         <div className="flex items-center gap-space-xl">
-          <div className="flex items-center gap-space-sm">
+          <div className="hidden lg:flex items-center gap-space-sm">
             <span className="font-headline-md text-headline-md tracking-tight text-on-surface">
               Cine<span className="text-primary-container">Match</span>
             </span>
           </div>
           <nav
-            className="hidden lg:flex items-center gap-space-xs"
-            data-active-classes="bg-primary-container/15 text-primary border border-primary/30 shadow-[0_0_16px_rgba(56,189,248,0.2)] rounded-lg"
-          >
+            className="items-center gap-space-xs"
+            data-active-classes="bg-primary-container/15 text-primary border border-primary/30 shadow-[0_0_16px_rgba(56,189,248,0.2)] rounded-lg">
             {routes.map((route) => (
               <NavLink
+                key={route.name}
                 aria-current="page"
                 className={`px-space-md py-space-sm font-label-md transition-all ${isActive(route.path) ? "bg-primary-container/15 text-primary border border-primary/30 shadow-[0_0_16px_rgba(56,189,248,0.2)]" : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"} rounded-lg`}
                 data-path="home"
-                to={route.path}
-              >
+                to={route.path}>
                 {route.name}
               </NavLink>
             ))}
@@ -52,8 +44,7 @@ const NavBar = () => {
           <button
             aria-label="Notifications"
             className="relative p-space-sm rounded-xl hidden lg:block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all"
-            type="button"
-          >
+            type="button">
             <IoIosNotificationsOutline className="material-symbols-outlined text-[22px]" />
 
             <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(56,189,248,0.8)] animate-pulse"></span>
@@ -62,8 +53,7 @@ const NavBar = () => {
             aria-label="Watchlist"
             className="relative p-space-sm rounded-xl hidden lg:block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all"
             data-path="watchlist"
-            href="#"
-          >
+            href="#">
             <IoMdBookmark className="material-symbols-outlined text-[22px]" />
 
             <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-primary-container text-on-primary-container font-metric-badge text-metric-badge shadow-[0_0_12px_rgba(56,189,248,0.5)]">
@@ -93,7 +83,7 @@ const NavBar = () => {
             aria-label="Menu"
             className="p-space-sm rounded-xl block lg:hidden text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all"
             type="button"
-          >
+            onClick={() => closeSidebar(false)}>
             <IoMdReorder className="material-symbols-outlined text-2xl" />
           </button>
         </div>

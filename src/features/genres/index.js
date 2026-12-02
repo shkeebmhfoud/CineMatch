@@ -1,3 +1,4 @@
-import getGenres from "./api/getGenres";
+import getGenres from "./api/genres";
+import { getMovieGenres, getAllGenres } from "./api/mocke";
 
-export { getGenres as genres };
+export { getGenres as genres, getMovieGenres, getAllGenres };
