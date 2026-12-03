@@ -11,6 +11,6 @@ export default function UserProvider({ children }) {
   };
 
   return (
-    <UserContext.Provider values={{ user }}>{children}</UserContext.Provider>
+    <UserContext.Provider value={{ user }}>{children}</UserContext.Provider>
   );
 }

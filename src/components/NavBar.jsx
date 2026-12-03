@@ -18,8 +18,8 @@ const NavBar = ({ closeSidebar }) => {
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
       <div className="h-20 w-full px-margin flex items-center justify-between gap-space-lg">
-        <div className="flex items-center gap-space-xl">
-          <div className="hidden lg:flex items-center gap-space-sm">
+        <div className="hidden lg:flex items-center gap-space-xl">
+          <div className="flex items-center gap-space-sm">
             <span className="font-headline-md text-headline-md tracking-tight text-on-surface">
               Cine<span className="text-primary-container">Match</span>
             </span>

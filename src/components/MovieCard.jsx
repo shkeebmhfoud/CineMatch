@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { WatchlistContext } from "../app/providers";
+import { useWatchlist } from "../app/providers";
 import { dateFormattor, pathConnector } from "../utils";
 import { getMovieGenres } from "../features";
 import toast from "react-hot-toast";
@@ -9,7 +9,7 @@ const MovieCard = ({ movie }) => {
     isAdded: checkWatchlist,
     addToWatchlist,
     removeFromWatchlist,
-  } = useContext(WatchlistContext);
+  } = useWatchlist();
   const [isAdded, setIsAdded] = useState(checkWatchlist(movie?.id));
 
   const watchlistButtonHandler = (state) => {
@@ -23,8 +23,6 @@ const MovieCard = ({ movie }) => {
       toast.success("Selected movie removed to your watchlist successfuly.");
     }
   };
-
-  
 
   return (
     <div

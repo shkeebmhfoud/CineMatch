@@ -1,6 +1,6 @@
 import WatchlistProvider from "./watchlist/WatchlistProvider";
-import WatchlistContext from "./watchlist/WatchlistContext";
-import UserContext from "./user/UserContext";
 import UserProvider from "./user/UserProvider";
+import { useUserAuth } from "./user/useUserAuth";
+import { useWatchlist } from "./watchlist/useWatchlist";
 
-export { WatchlistProvider, WatchlistContext, UserContext, UserProvider };
+export { WatchlistProvider, UserProvider, useUserAuth, useWatchlist };

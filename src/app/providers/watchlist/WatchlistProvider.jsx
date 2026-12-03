@@ -109,13 +109,14 @@ export default function WatchlistProvider({ children }) {
 
   return (
     <WatchlistContext.Provider
-      values={{
+      value={{
         watchlist,
         isAdded,
         removeFromWatchlist,
         addToWatchlist,
         markAsWatched,
         numberOfWatchedMovies,
+        numberOfMarkedMovies,
       }}>
       {children}
     </WatchlistContext.Provider>

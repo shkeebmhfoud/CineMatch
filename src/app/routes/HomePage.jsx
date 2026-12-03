@@ -6,8 +6,6 @@ export default function HomePage() {
   const [isWatchlistAdded, setIsWatchlistAdded] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedGenre, setSelectedGenre] = useState("all");
-  const [quickWatchlistStates, setQuickWatchlistStates] = useState({});
 
   const toggleMute = () => {
     setIsMuted(!isMuted);
@@ -194,46 +192,6 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Filter Chips Row */}
-        <section className="w-full px-margin py-space-lg relative z-20">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-low/90 backdrop-blur-xl p-space-md rounded-2xl shadow-xl">
-            <div className="flex items-center gap-space-xs overflow-x-auto scrollbar-none py-1">
-              {["all", "action", "scifi", "drama", "thriller", "animation"].map(
-                (genre) => {
-                  const label =
-                    genre === "all"
-                      ? "All Films"
-                      : genre.charAt(0).toUpperCase() +
-                        genre.slice(1).replace("-", " ");
-                  const isActive = selectedGenre === genre;
-                  return (
-                    <button
-                      key={genre}
-                      className={`genre-chip px-space-md py-space-sm rounded-xl font-label-md text-label-md cursor-pointer transition-all ${
-                        isActive
-                          ? "bg-primary-container text-on-primary-container shadow-md"
-                          : "bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface"
-                      }`}
-                      onClick={() => setSelectedGenre(genre)}
-                      type="button">
-                      {label}
-                    </button>
-                  );
-                },
-              )}
-            </div>
-            <div className="flex items-center gap-space-sm self-end sm:self-auto text-outline font-label-sm text-label-sm">
-              <span className="material-symbols-outlined text-[18px] text-primary">
-                tune
-              </span>
-              <span>
-                Algorithmic Feed:{" "}
-                <strong className="text-on-surface">Curated Prime</strong>
-              </span>
             </div>
           </div>
         </section>

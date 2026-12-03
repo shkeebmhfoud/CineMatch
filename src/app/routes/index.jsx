@@ -11,8 +11,7 @@ import HomePage from "./HomePage";
 import WatchList from "./WatchList";
 import MovieDetails from "./MovieDetails";
 import SearchPage from "./SearchPage";
-import NotFoundPage from "../../error/NotFoundPage";
-import ErrorPage from "../../error/ErrorPage";
+import ErrorPage from "./ErrorPage";
 
 const browserRouter = createBrowserRouter(
   createRoutesFromElements(
@@ -21,7 +20,7 @@ const browserRouter = createBrowserRouter(
       <Route path="/movies" element={<SearchPage />} />
       <Route path="/movies/:id" element={<MovieDetails />} />
       <Route path="/watch-list" element={<WatchList />} />
-      <Route path="*" element={<NotFoundPage />} />
+      <Route path="*" element={<ErrorPage />} />
     </Route>,
   ),
 );

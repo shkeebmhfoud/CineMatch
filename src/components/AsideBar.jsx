@@ -1,13 +1,12 @@
 import React, { useContext } from "react";
 import { NavLink, useLocation } from "react-router";
 import { routes } from "../config/routes";
-import { UserContext, WatchlistContext } from "../app/providers";
+import { useUserAuth, useWatchlist } from "../app/providers";
 
 const AsideBar = ({ closeSidebar }) => {
   const location = useLocation();
-  const { user } = useContext(UserContext);
-  const { numberOfWatchedMovies, numberOfMarkedMovies } =
-    useContext(WatchlistContext);
+  const { user = {} } = useUserAuth();
+  const { numberOfWatchedMovies, numberOfMarkedMovies } = useWatchlist();
 
   const isActive = (path) => location.pathname === path;
 
