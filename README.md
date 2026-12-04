@@ -1,3 +1,28 @@
+```
+├── public
+├── src
+    ├── app
+    │   ├── providers
+    │   │   ├── user
+    │   │   │   ├── UserContext.jsx
+    │   │   │   ├── UserProvider.jsx
+    │   │   │   └── useUserAuth.js
+    │   │   ├── watchlist
+    │   │   │   ├── useWatchlist.js
+    │   │   │   ├── WatchlistContext.jsx
+    │   │   │   └── WatchlistProvider.jsx
+    │   │   └── index.js
+    │   ├── routes
+    │   │   ├── ErrorPage.jsx
+    │   │   ├── HomePage.jsx
+    │   │   ├── index.jsx
+    │   │   ├── MovieDetails.jsx
+    │   │   ├── SearchPage.jsx
+    │   │   └── WatchList.jsx
+├── ...
+[View full structure →](fs-full.md)
+```
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

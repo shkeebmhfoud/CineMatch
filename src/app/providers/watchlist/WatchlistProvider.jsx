@@ -39,7 +39,7 @@ export default function WatchlistProvider({ children }) {
 
     if (watchlist) {
       const selectedMovieIdx = watchlist.findIndex(
-        (entry) => entry?.movieDetails?.id,
+        (entry) => entry?.movieID === movieID,
       );
 
       watchlist[selectedMovieIdx].isWatched = true;
@@ -60,10 +60,10 @@ export default function WatchlistProvider({ children }) {
     return 0;
   };
 
-  const addToWatchlist = (movieDetails) => {
+  const addToWatchlist = (movieID) => {
     const entry = {
       timestamp: new Date().toISOString(),
-      movieDetails,
+      movieID,
       isWatched: false,
     };
 
@@ -87,7 +87,7 @@ export default function WatchlistProvider({ children }) {
 
     if (watchlist) {
       const updatedWatchlist = watchlist?.filter(
-        (entry) => entry?.movieDetails?.id !== movieID,
+        (entry) => entry?.movieID !== movieID,
       );
       setWatchlist(updatedWatchlist);
       localStorage.setItem("watchlist", JSON.stringify(watchlist));
