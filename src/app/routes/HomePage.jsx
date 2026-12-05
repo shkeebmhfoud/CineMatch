@@ -1,15 +1,61 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { useWatchlist } from "../providers";
+
 import MovieBanner from "../../components/MovieBanner";
+
+import { trending, upComming, discover, topRated } from "../../features";
 
 export default function HomePage() {
   // State for interactive features
-  const [isWatchlistAdded, setIsWatchlistAdded] = useState(false);
+  const { isAdded, addToWatchlist, removeFromWatchlist } = useWatchlist();
+
   const [isMuted, setIsMuted] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState(null);
+  const { headerMovieData, setHeaderMovieData } = useState(null);
 
   const toggleMute = () => {
     setIsMuted(!isMuted);
   };
+
+  const home = useCallback(async () => {
+    const trendingMovies = await trending({
+      page: 1,
+      language: "en-US",
+      time_frame: "week",
+    });
+
+    const top_rated_movies = await topRated({ page: 1, language: "en-US" });
+
+    const upcommingMovies = await upComming({ page: 1, language: "en-US" });
+
+    const scifiMovies = await discover({ with_genres: [878], page: 1 });
+    console.log(scifiMovies);
+
+    setData({
+      trendingMovies,
+      top_rated_movies,
+      upcommingMovies,
+      scifiMovies,
+    });
+  }, []);
+
+  useEffect(() => {
+    let isAlive = true;
+
+    if (isAlive) {
+      setIsLoading(true);
+
+      home().finally(() => {
+        setIsLoading(false);
+      });
+    }
+
+    return () => {
+      isAlive = false;
+    };
+  }, [home]);
 
   return (
     <>
@@ -93,7 +139,7 @@ export default function HomePage() {
                 <span>Watch Trailer</span>
               </button>
 
-              <button
+              {/* <button
                 className={`flex items-center gap-space-sm px-6 py-3.5 rounded-xl font-label-md text-label-md backdrop-blur-md transition-all duration-200 cursor-pointer active:scale-95 shadow-md ${
                   isWatchlistAdded
                     ? "bg-primary-container text-on-primary-container"
@@ -106,7 +152,7 @@ export default function HomePage() {
                 <span>
                   {isWatchlistAdded ? "Saved to Watchlist" : "Add to Watchlist"}
                 </span>
-              </button>
+              </button> */}
 
               <div className="flex items-center gap-space-xs pl-space-xs">
                 <button
@@ -200,37 +246,41 @@ export default function HomePage() {
         <div className="w-full px-margin space-y-space-xl pb-space-xl">
           {/* 1. Trending Now Carousel */}
           <MovieBanner
-            moviesData={[]}
+            moviesData={data?.trendingMovies}
             headerIcon={"🔥"}
             headerTitle={"Trending Now"}
             desc={"Hot films cinema lovers are streaming this week"}
+            isLoading={isLoading}
           />
 
           {/* 2. Top Rated Classics & Hits Carousel */}
 
           <MovieBanner
-            moviesData={[]}
+            moviesData={data?.top_rated_movies}
             headerIcon={"⭐"}
             headerTitle={"Top Rated Classics &amp; Hits"}
             desc={
               "Hall of fame cinematic masterworks revered by global audiences"
             }
+            isLoading={isLoading}
           />
 
           <MovieBanner
-            moviesData={[]}
+            moviesData={data?.scifiMovies}
             headerIcon={"⚡"}
             headerTitle={"Sci-Fi &amp; Action Hits"}
             desc={
               "Mind-bending realities, high concept action, and adrenaline pulses"
             }
+            isLoading={isLoading}
           />
 
           <MovieBanner
-            moviesData={[]}
+            moviesData={data?.upcommingMovies}
             headerIcon={"📅"}
             headerTitle={"Upcoming Releases &amp; Previews"}
             desc={"Highly anticipated theatrical premieres landing next month"}
+            isLoading={isLoading}
           />
         </div>
 

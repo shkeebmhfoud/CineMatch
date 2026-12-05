@@ -1,4 +1,6 @@
+import { AxiosError } from "axios";
 import { axios } from "../../../lib/axios";
+import toast from "react-hot-toast";
 
 export default async function getTopRated({
   page = 1,
@@ -12,13 +14,25 @@ export default async function getTopRated({
   ) {
     throw new Error("Bad Value");
   }
-  const topRatedMovies = (
-    await axios.get("/movie/top_rated", { params: { page, language, region } })
-  ).data;
 
-  if (top_rated.results) {
-    throw new Error("No Data Recieved From Server! May Be Some Error.");
+  try {
+    const topRatedMovies = (
+      await axios.get("/movie/top_rated", {
+        params: { page, language, region },
+      })
+    ).data;
+
+    if (!topRatedMovies?.results) {
+      throw new Error("No Data Recieved From Server! May Be Some Error.");
+    }
+
+    return topRatedMovies?.results ?? [];
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      toast.error(error.response.data.message);
+    } else {
+      toast.error(error.message);
+    }
+    return [];
   }
-
-  return topRatedMovies?.results ?? [];
 }

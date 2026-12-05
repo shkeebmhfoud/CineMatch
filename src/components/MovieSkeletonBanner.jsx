@@ -1,5 +1,5 @@
 import React from "react";
-import MovieCardSkeleton from "./MovieCardSkeleton";
+import MovieCardSkeleton from "./MovieSkeletonCard";
 
 export default function MovieSkeletonBanner({ count = 8 }) {
   return (

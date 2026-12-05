@@ -6,7 +6,7 @@ export default function WatchlistProvider({ children }) {
 
   const isAdded = (movieID) => {
     if (watchlist) {
-      return watchlist.filter((entry) => entry?.movieDetails?.id === movieID)[0]
+      return watchlist.filter((entry) => entry?.movieID === movieID)[0]
         ? true
         : false;
     }
@@ -60,10 +60,11 @@ export default function WatchlistProvider({ children }) {
     return 0;
   };
 
-  const addToWatchlist = (movieID) => {
+  const addToWatchlist = (movieDetails) => {
     const entry = {
       timestamp: new Date().toISOString(),
-      movieID,
+      movieID: movieDetails?.id,
+      movieDetails,
       isWatched: false,
     };
 
@@ -90,7 +91,7 @@ export default function WatchlistProvider({ children }) {
         (entry) => entry?.movieID !== movieID,
       );
       setWatchlist(updatedWatchlist);
-      localStorage.setItem("watchlist", JSON.stringify(watchlist));
+      localStorage.setItem("watchlist", JSON.stringify(updatedWatchlist));
     }
   };
 
@@ -122,9 +123,3 @@ export default function WatchlistProvider({ children }) {
     </WatchlistContext.Provider>
   );
 }
-
-// {
-//     timestamp:Date,//added_date
-//     movie_details:{},
-//     isWathced : Boolean,
-// }

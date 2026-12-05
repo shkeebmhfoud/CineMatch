@@ -1,12 +1,19 @@
 import React, { useRef } from "react";
 import MovieCard from "./MovieCard";
+import MovieSkeletonBanner from "./MovieSkeletonBanner";
 
-const MovieBanner = ({ headerTitle, headerIcon, desc, moviesData }) => {
+const MovieBanner = ({
+  headerTitle,
+  headerIcon,
+  desc,
+  moviesData,
+  isLoading,
+}) => {
   const bannerRef = useRef(null);
 
   const scrollShelf = (offset) => {
     if (bannerRef.current) {
-      ref.current.scrollBy({ left: offset, behavior: "smooth" });
+      bannerRef.current.scrollBy({ left: offset, behavior: "smooth" });
     }
   };
 
@@ -51,9 +58,11 @@ const MovieBanner = ({ headerTitle, headerIcon, desc, moviesData }) => {
       <div
         className="flex gap-space-md overflow-x-auto scroll-smooth scrollbar-none pb-4 pt-1 -mx-2 px-2"
         ref={bannerRef}>
-        {moviesData?.map((movie) => (
-          <MovieCard movie={movie} />
-        ))}
+        {isLoading && !moviesData ? (
+          <MovieSkeletonBanner />
+        ) : (
+          moviesData?.map((movie) => <MovieCard key={movie.id} movie={movie} />)
+        )}
       </div>
     </section>
   );

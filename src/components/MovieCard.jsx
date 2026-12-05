@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useState, useContext } from "react";
 import { useWatchlist } from "../app/providers";
 import { dateFormattor, pathConnector } from "../utils";
 import { getMovieGenres } from "../features";
@@ -72,7 +72,7 @@ const MovieCard = ({ movie }) => {
         <h3 className="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
           {movie?.title}
         </h3>
-        <p className="font-body-sm text-body-sm text-outline flex flex-column justify-content-start gap-1">
+        <p className="font-body-sm text-body-sm text-outline flex flex-col justify-content-start gap-1">
           <span>{getMovieGenres(movie?.genre_ids)}</span>
           <span className="text-outline/70">
             {dateFormattor(movie?.release_date)}

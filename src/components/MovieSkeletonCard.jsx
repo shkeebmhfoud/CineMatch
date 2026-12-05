@@ -4,7 +4,7 @@ import SkeletonBlock from "./SkeletonBlock";
 export default function MovieCardSkeleton() {
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-xl bg-surface-container border border-outline-variant/30"
+      className="min-w-[210px] w-[210px] sm:min-w-[230px] sm:w-[230px] flex-shrink-0 relative rounded-xl bg-surface-container border border-outline-variant/30"
       role="status"
       aria-label="Loading movie card">
       {/* Poster Placeholder */}
